@@ -8,6 +8,15 @@ const SCHEMA = `
     paid_amount  INTEGER NOT NULL DEFAULT 0,
     created_at   TEXT    NOT NULL
   );
+  CREATE TABLE IF NOT EXISTS bank_transactions (
+    transaction_id TEXT    PRIMARY KEY,
+    direction      TEXT    NOT NULL,
+    amount         INTEGER NOT NULL,
+    content        TEXT    NOT NULL,
+    occurred_at    TEXT,
+    order_code     TEXT,
+    received_at    TEXT    NOT NULL
+  );
 `;
 
 export function openDatabase(path: string): DatabaseSync {
